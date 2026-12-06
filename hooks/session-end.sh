@@ -9,6 +9,7 @@ set -euo pipefail
 
 INPUT=$(cat)
 CWD=$(echo "$INPUT" | jq -r '.cwd // empty')
+. "$(dirname "$0")/project-cwd.sh" && [ -n "$CWD" ] && CWD=$(kh_project_cwd "$CWD")
 
 [ -n "$CWD" ] || exit 0
 
