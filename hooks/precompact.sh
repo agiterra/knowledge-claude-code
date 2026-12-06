@@ -10,6 +10,8 @@ set -euo pipefail
 
 INPUT=$(cat)
 CWD=$(echo "$INPUT" | jq -r '.cwd // empty')
+. "$(dirname "$0")/project-cwd.sh" && [ -n "$CWD" ] && CWD=$(kh_project_cwd "$CWD")
+[ -n "$CWD" ] && INPUT=$(printf '%s' "$INPUT" | jq -c --arg c "$CWD" '.cwd = $c')  # the backup script reads .cwd itself
 
 # Find the knowledge-tools scripts directory
 PLUGIN_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
