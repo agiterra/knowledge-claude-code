@@ -51,8 +51,16 @@ Task(
 3. Use the Haiku output to update the index:
 
 ```
-Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/node_modules/@agiterra/knowledge-tools/scripts 2>/dev/null | sort -V | tail -1) && python3 $KNOWLEDGE_SCRIPTS/index-vault.py update .knowledge/path/to/note.md 'summary from haiku' 'keywords,from,haiku' 'related/paths.md'")
+Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/node_modules/@agiterra/knowledge-tools/scripts 2>/dev/null | sort -V | tail -1) && python3 $KNOWLEDGE_SCRIPTS/index-vault.py update .knowledge/path/to/note.md --stdin <<'EOF'
+summary from haiku
+keywords,from,haiku
+related/paths.md
+EOF")
 ```
+
+The summary and keywords go on stdin through a quoted heredoc, never as shell arguments: the
+shell would run a backtick or `$(...)` in them, and an apostrophe would end a `'...'` early.
+Line 1 is the summary, line 2 the keywords, line 3 (optional) the related paths.
 
 4. Repeat for each file that needs indexing.
 
@@ -60,7 +68,7 @@ Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/no
 
 - **scan** — Find files needing indexing. Compares content hashes to detect changes.
 - **file `<path>`** — Print a file's content and hash for you to summarize.
-- **update `<path>` `<summary>` `<keywords-csv>` `[related-csv]`** — Write an index entry.
+- **update `<path>` `--stdin`** — Write an index entry; summary / keywords-csv / [related-csv] as stdin lines.
 - **stats** — Show index statistics (file counts, keyword counts, stale entries).
 
 ## Index Location
