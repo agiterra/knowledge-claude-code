@@ -38,8 +38,17 @@ When you learn something, make a decision, get corrected, or have a significant
 conversation — journal it.
 
 ```
-Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/node_modules/@agiterra/knowledge-tools/scripts 2>/dev/null | sort -V | tail -1) && python3 $KNOWLEDGE_SCRIPTS/journal.py add '<category>' '<summary>' '<context>' --source '<who/what>' --tags '<comma,separated>'")
+Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/node_modules/@agiterra/knowledge-tools/scripts 2>/dev/null | sort -V | tail -1) && python3 $KNOWLEDGE_SCRIPTS/journal.py add <category> --stdin --source '<who/what>' --tags '<comma,separated>' <<'EOF'
+<summary — one line>
+<context — as many lines as it needs>
+EOF")
 ```
+
+**Summary and context go on stdin through a quoted heredoc (`<<'EOF'`), never as shell
+arguments.** The shell interpolates an argument before the script sees it: a backtick or
+`$(...)` in prose executes as a command, and an apostrophe ends a `'...'` string early. A
+quoted heredoc is passed through untouched. The first stdin line is the summary; every
+line after it is the context. Keep `--source` and `--tags` to plain words.
 
 Categories: `learning`, `correction`, `decision`, `experiment`, `conversation`
 

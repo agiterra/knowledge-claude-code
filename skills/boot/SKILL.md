@@ -55,7 +55,13 @@ Run `/knowledge:scan` to get a table of contents of archival memory files withou
         - A one-line semantic summary
         - 10-25 keywords (concrete terms, abstract themes, synonyms, abbreviations)
         - Related file paths from the vault (if any)
-        Then update: python3 $KNOWLEDGE_SCRIPTS/index-vault.py update '<path>' '<summary>' '<keywords-csv>' '<related-csv>'
+        Then update, with the summary and keywords on stdin (never as shell arguments:
+        a backtick or apostrophe in them would be run or cut off by the shell):
+          python3 $KNOWLEDGE_SCRIPTS/index-vault.py update '<path>' --stdin <<'EOF'
+          <summary>
+          <keywords-csv>
+          <related-csv, or leave this line out>
+          EOF
 
      3. Run incremental vector update:
         python3 $KNOWLEDGE_SCRIPTS/vectorize.py --incremental
