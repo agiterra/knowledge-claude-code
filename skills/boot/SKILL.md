@@ -63,7 +63,10 @@ Run `/knowledge:scan` to get a table of contents of archival memory files withou
           <related-csv, or leave this line out>
           EOF
 
-     3. Run incremental vector update:
+     3. Drop entries whose file is gone:
+        python3 $KNOWLEDGE_SCRIPTS/index-vault.py prune
+
+     4. Run incremental vector update:
         python3 $KNOWLEDGE_SCRIPTS/vectorize.py --incremental
 
      Report what you indexed and vectorized when done."
