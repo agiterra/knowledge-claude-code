@@ -1,7 +1,7 @@
 ---
 description: Build or update the semantic index of the knowledge vault. Scans for changed files and prints them for indexing.
 allowed-tools: Bash, Read, Task
-argument-hint: "[scan|file <path>|update <path> <summary> <keywords>|stats]"
+argument-hint: "[scan|file <path>|update <path> <summary> <keywords>|stats|prune]"
 ---
 
 # Index Knowledge Vault
@@ -64,12 +64,19 @@ Line 1 is the summary, line 2 the keywords, line 3 (optional) the related paths.
 
 4. Repeat for each file that needs indexing.
 
+5. Drop entries whose file is gone (a search hit on a dead path costs the reader context):
+
+```
+Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/node_modules/@agiterra/knowledge-tools/scripts 2>/dev/null | sort -V | tail -1) && python3 $KNOWLEDGE_SCRIPTS/index-vault.py prune")
+```
+
 ## Commands
 
 - **scan** — Find files needing indexing. Compares content hashes to detect changes.
 - **file `<path>`** — Print a file's content and hash for you to summarize.
 - **update `<path>` `--stdin`** — Write an index entry; summary / keywords-csv / [related-csv] as stdin lines.
 - **stats** — Show index statistics (file counts, keyword counts, stale entries).
+- **prune `[--dry-run]`** — Drop entries whose file the OS confirms is gone. Unreadable paths are kept.
 
 ## Index Location
 
