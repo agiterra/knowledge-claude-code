@@ -78,6 +78,10 @@ Bash(command="KNOWLEDGE_SCRIPTS=$(ls -d ~/.claude/plugins/cache/*/knowledge/*/no
 - **stats** — Show index statistics (file counts, keyword counts, stale entries).
 - **prune `[--dry-run]`** — Drop entries whose file the OS confirms is gone. Unreadable paths are kept.
 
+Every write takes one lock (`flock` on the index) and saves atomically, so two writers no longer
+wipe each other's entries. **Exit 2 means the index file does not parse**: the script refuses to
+treat it as empty. Do not delete or rewrite it to get past the error — report it, with the path.
+
 ## Index Location
 
 The index is stored at `.knowledge/meta/semantic-index.json`. Each entry contains:
